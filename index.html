@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA LAB para docentes UPE · 2026 · Informe del campus virtual</title>
+<style>
+:root{--color-fg:#1d1d1b;--color-fg-muted:#5f5e5a;--color-bg:#ffffff;--color-panel:#faf9f6;--color-border-line:#e4e1d9;--color-ok:#2e7d4f;--color-warn:#b86e12;--color-bad:#b8372b;
+--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;
+--cds-font-size-caption:12.5px;--cds-font-size-body:15px;--cds-font-size-heading:19px;--cds-font-size-title:30px;--cds-font-weight-medium:600;
+--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:14px;--cds-gap-lg:20px;--cds-gap-xl:36px;--cds-pad-xs:4px;--cds-pad-sm:8px;--cds-pad-lg:18px;--cds-radius:10px;
+--cds-chart-muted:#c9c4b8;--cds-chart-grid:#efece5;--cds-chart-axis:#b9b5ab;--cds-text-secondary:#66645e;--cds-surface-popover:#ffffff;--cds-border:#dcd8ce;--cds-shadow-popover:0 4px 14px rgba(0,0,0,.12)}
+@media (prefers-color-scheme: dark){:root{--color-fg:#ecebe6;--color-fg-muted:#a9a79f;--color-bg:#1c1c1a;--color-panel:#252523;--color-border-line:#3a3936;--cds-chart-muted:#5c5a54;--cds-chart-grid:#2f2e2b;--cds-chart-axis:#55534d;--cds-text-secondary:#a9a79f;--cds-surface-popover:#2a2a27;--cds-border:#44433f}}
+body{margin:0;background:var(--color-bg);color:var(--color-fg)}
+.aa-page{max-width:1100px;margin:0 auto;padding:28px 20px 48px}
+.aa-credit{margin-top:28px;font-size:12px;color:var(--color-fg-muted)}
+</style>
+<style>
+.aa { display:flex; flex-direction:column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.aa-head h1 { font-family: var(--font-anthropic-serif); font-weight:400; font-size: var(--cds-font-size-title); margin:0 0 var(--cds-gap-xs); line-height:1.2; }
+.aa-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin:0 0 var(--cds-gap-md); }
+.aa-lead { font-size: var(--cds-font-size-heading); line-height:1.45; margin:0; max-width: 60em; }
+.aa-lead b, .aa-note b { font-variant-numeric: tabular-nums; }
+.aa-kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: var(--cds-gap-md); }
+.aa-card { background: var(--color-panel); border:1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.aa-kpi .aa-k-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.aa-kpi .aa-k-val { font-family: var(--font-anthropic-serif); font-weight:400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: var(--cds-gap-xs) 0; line-height:1.1; }
+.aa-kpi .aa-k-foot { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.aa-sec h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin:0 0 var(--cds-gap-xs); }
+.aa-sec > p, .aa-desc { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); margin: 0 0 var(--cds-gap-md); max-width: 62em; line-height:1.45; }
+.aa-grid2 { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: var(--cds-gap-lg); }
+.aa-card h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin:0 0 var(--cds-gap-xs); }
+.aa-card .aa-desc { font-size: var(--cds-font-size-caption); margin-bottom: var(--cds-gap-sm); }
+.aa-chart { position:relative; min-height: 220px; width:100%; }
+.aa-chart svg { display:block; overflow:visible; }
+.aa-chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+.aa-chart .aa-vlab { fill: var(--color-fg); }
+.aa-tip { position:absolute; pointer-events:none; background: var(--cds-surface-popover); border:1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg); max-width: 240px; z-index:5; line-height:1.4; }
+.aa-hb { display:flex; flex-direction:column; gap: var(--cds-gap-sm); min-height: 120px; position:relative; }
+.aa-hb-row { display:grid; grid-template-columns: minmax(90px, 38%) 1fr auto; gap: var(--cds-gap-sm); align-items:center; font-size: var(--cds-font-size-caption); }
+.aa-hb-lab { color: var(--color-fg); line-height:1.25; }
+.aa-hb-lab small { display:block; color: var(--color-fg-muted); }
+.aa-hb-track { height: 14px; background: var(--cds-chart-grid); border-radius: 3px; position:relative; overflow:hidden; }
+.aa-hb-fill { position:absolute; left:0; top:0; bottom:0; border-radius:3px; }
+.aa-hb-fill2 { position:absolute; left:0; top:4px; bottom:4px; border-radius:2px; opacity:.95; }
+.aa-hb-val { font-variant-numeric: tabular-nums; min-width: 4.5em; text-align:right; }
+.aa-legend { display:flex; flex-wrap:wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-sm); }
+.aa-legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:-1px; background: var(--sw); }
+.aa-heat { display:grid; grid-template-columns: 34px repeat(24, 1fr); gap:2px; font-size: 10px; color: var(--cds-text-secondary); position:relative; min-height:160px; }
+.aa-heat div { min-height: 18px; border-radius:2px; }
+.aa-heat .aa-hl { display:flex; align-items:center; }
+.aa-heat .aa-hh { text-align:center; min-height:auto; }
+.aa-tablewrap { overflow-x:auto; }
+.aa-table { width:100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.aa-table th, .aa-table td { padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); text-align:right; white-space:nowrap; }
+.aa-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); cursor:pointer; vertical-align:bottom; white-space:normal; min-width: 64px; user-select:none; }
+.aa-table th:first-child, .aa-table td:first-child { text-align:left; }
+.aa-table tr.aa-muted td { color: var(--color-fg-muted); font-style: italic; }
+.aa-table td.aa-low { color: var(--color-bad); }
+.aa-table td.aa-warn { color: var(--color-warn); font-weight: var(--cds-font-weight-medium); }
+.aa-qs { margin:0; padding-left: 1.2em; line-height:1.55; }
+.aa-qs li { margin-bottom: var(--cds-gap-sm); }
+.aa-foot details { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height:1.5; }
+.aa-foot summary { cursor:pointer; color: var(--color-fg); font-size: var(--cds-font-size-body); }
+.aa-foot ul { padding-left: 1.2em; }
+.aa-err { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+@media print { .aa-sec { break-inside: avoid; } }
+</style>
+<style>
+.aa-matrix { display:grid; grid-template-columns: 28px repeat(9, minmax(18px,1fr)) 48px 48px; gap:3px; font-size: 11px; color: var(--cds-text-secondary); position:relative; font-variant-numeric: tabular-nums; }
+.aa-matrix .aa-mc { min-height: 14px; border-radius:2px; }
+.aa-matrix .aa-mh { text-align:center; white-space:nowrap; }
+.aa-matrix .aa-ml { text-align:right; padding-right:4px; }
+.aa-matrix .aa-mn { text-align:right; color: var(--color-fg); }
+</style>
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script>
+window.AA_DATA = {"resumen": [{"participantes": 31, "desde": "2026-09-15", "hasta": "2026-11-29", "acciones": 5375, "a1": 21, "a2": 23, "a9": 7, "pct_a9": 22.6, "asis_prom": 13.4, "asis_primero": 18, "asis_ultimo": 8, "encuentros": 8, "dias_activos_med": 10.0, "completaron_todo": 9, "rho_dias_comp": 0.93, "rho_asis_comp": 0.88, "fin_ultima_semana": "2026-11-29"}], "embudo": [{"act": "Act. 1", "nombre": "Mi perfil para trabajar con IA", "tipo": "Foro", "abrieron": 27, "completaron": 21, "pct_completaron": 67.7, "vieron_devolucion": null, "criterio": "publicó en el foro"}, {"act": "Act. 2", "nombre": "Mi consigna de trabajo real", "tipo": "Tarea", "abrieron": 30, "completaron": 23, "pct_completaron": 74.2, "vieron_devolucion": 16, "criterio": "subió su entrega"}, {"act": "Act. 3", "nombre": "Ticket de salida · Clase 2", "tipo": "Página", "abrieron": 22, "completaron": 22, "pct_completaron": 71.0, "vieron_devolucion": null, "criterio": "vio la página"}, {"act": "Act. 4", "nombre": "Aplicá lo aprendido a tu propia tarea", "tipo": "Foro", "abrieron": 18, "completaron": 15, "pct_completaron": 48.4, "vieron_devolucion": null, "criterio": "publicó en el foro"}, {"act": "Act. 5", "nombre": "Tu prompt, versión 2", "tipo": "Tarea", "abrieron": 16, "completaron": 12, "pct_completaron": 38.7, "vieron_devolucion": 8, "criterio": "subió su entrega"}, {"act": "Act. 6", "nombre": "La receta de tu actividad", "tipo": "Tarea", "abrieron": 13, "completaron": 11, "pct_completaron": 35.5, "vieron_devolucion": 7, "criterio": "subió su entrega"}, {"act": "Act. 7", "nombre": "La ficha de tu clase", "tipo": "Tarea", "abrieron": 14, "completaron": 11, "pct_completaron": 35.5, "vieron_devolucion": 0, "criterio": "subió su entrega"}, {"act": "Act. 8", "nombre": "Objetivos a la medida de tu clase", "tipo": "Tarea", "abrieron": 11, "completaron": 9, "pct_completaron": 29.0, "vieron_devolucion": 0, "criterio": "subió su entrega"}, {"act": "Act. 9", "nombre": "Dos rutas para tu clase", "tipo": "Tarea", "abrieron": 10, "completaron": 7, "pct_completaron": 22.6, "vieron_devolucion": 0, "criterio": "subió su entrega"}], "asistencia": [{"fecha": "2026-09-18", "presentes": 18, "pct": 58.1, "grabacion": 13, "presentacion": 20}, {"fecha": "2026-09-25", "presentes": 20, "pct": 64.5, "grabacion": 9, "presentacion": 13}, {"fecha": "2026-10-02", "presentes": 15, "pct": 48.4, "grabacion": 6, "presentacion": 18}, {"fecha": "2026-10-09", "presentes": 12, "pct": 38.7, "grabacion": 4, "presentacion": 11}, {"fecha": "2026-10-16", "presentes": 13, "pct": 41.9, "grabacion": 3, "presentacion": 11}, {"fecha": "2026-10-23", "presentes": 12, "pct": 38.7, "grabacion": 5, "presentacion": 11}, {"fecha": "2026-10-30", "presentes": 9, "pct": 29.0, "grabacion": 3, "presentacion": 10}, {"fecha": "2026-11-06", "presentes": 8, "pct": 25.8, "grabacion": 4, "presentacion": null}], "semanal": [{"semana": "2026-09-14", "activos": 23, "acciones": 429, "entregas": 5, "encuentro": true}, {"semana": "2026-09-21", "activos": 29, "acciones": 1051, "entregas": 40, "encuentro": true}, {"semana": "2026-09-28", "activos": 26, "acciones": 685, "entregas": 11, "encuentro": true}, {"semana": "2026-10-05", "activos": 22, "acciones": 608, "entregas": 8, "encuentro": true}, {"semana": "2026-10-12", "activos": 18, "acciones": 553, "entregas": 7, "encuentro": true}, {"semana": "2026-10-19", "activos": 18, "acciones": 638, "entregas": 15, "encuentro": true}, {"semana": "2026-10-26", "activos": 16, "acciones": 635, "entregas": 10, "encuentro": true}, {"semana": "2026-11-02", "activos": 11, "acciones": 364, "entregas": 4, "encuentro": true}, {"semana": "2026-11-09", "activos": 9, "acciones": 80, "entregas": 0, "encuentro": false}, {"semana": "2026-11-16", "activos": 8, "acciones": 156, "entregas": 2, "encuentro": false}, {"semana": "2026-11-23", "activos": 6, "acciones": 176, "entregas": 7, "encuentro": false}], "horarios": [{"dia": "Lun", "d": 0, "hora": 0, "acciones": 0}, {"dia": "Lun", "d": 0, "hora": 1, "acciones": 0}, {"dia": "Lun", "d": 0, "hora": 2, "acciones": 0}, {"dia": "Lun", "d": 0, "hora": 3, "acciones": 0}, {"dia": "Lun", "d": 0, "hora": 4, "acciones": 0}, {"dia": "Lun", "d": 0, "hora": 5, "acciones": 0}, {"dia": "Lun", "d": 0, "hora": 6, "acciones": 0}, {"dia": "Lun", "d": 0, "hora": 7, "acciones": 7}, {"dia": "Lun", "d": 0, "hora": 8, "acciones": 25}, {"dia": "Lun", "d": 0, "hora": 9, "acciones": 4}, {"dia": "Lun", "d": 0, "hora": 10, "acciones": 8}, {"dia": "Lun", "d": 0, "hora": 11, "acciones": 39}, {"dia": "Lun", "d": 0, "hora": 12, "acciones": 21}, {"dia": "Lun", "d": 0, "hora": 13, "acciones": 4}, {"dia": "Lun", "d": 0, "hora": 14, "acciones": 6}, {"dia": "Lun", "d": 0, "hora": 15, "acciones": 31}, {"dia": "Lun", "d": 0, "hora": 16, "acciones": 64}, {"dia": "Lun", "d": 0, "hora": 17, "acciones": 65}, {"dia": "Lun", "d": 0, "hora": 18, "acciones": 19}, {"dia": "Lun", "d": 0, "hora": 19, "acciones": 46}, {"dia": "Lun", "d": 0, "hora": 20, "acciones": 22}, {"dia": "Lun", "d": 0, "hora": 21, "acciones": 47}, {"dia": "Lun", "d": 0, "hora": 22, "acciones": 1}, {"dia": "Lun", "d": 0, "hora": 23, "acciones": 16}, {"dia": "Mar", "d": 1, "hora": 0, "acciones": 32}, {"dia": "Mar", "d": 1, "hora": 1, "acciones": 0}, {"dia": "Mar", "d": 1, "hora": 2, "acciones": 0}, {"dia": "Mar", "d": 1, "hora": 3, "acciones": 0}, {"dia": "Mar", "d": 1, "hora": 4, "acciones": 0}, {"dia": "Mar", "d": 1, "hora": 5, "acciones": 0}, {"dia": "Mar", "d": 1, "hora": 6, "acciones": 3}, {"dia": "Mar", "d": 1, "hora": 7, "acciones": 3}, {"dia": "Mar", "d": 1, "hora": 8, "acciones": 26}, {"dia": "Mar", "d": 1, "hora": 9, "acciones": 66}, {"dia": "Mar", "d": 1, "hora": 10, "acciones": 20}, {"dia": "Mar", "d": 1, "hora": 11, "acciones": 53}, {"dia": "Mar", "d": 1, "hora": 12, "acciones": 71}, {"dia": "Mar", "d": 1, "hora": 13, "acciones": 34}, {"dia": "Mar", "d": 1, "hora": 14, "acciones": 60}, {"dia": "Mar", "d": 1, "hora": 15, "acciones": 73}, {"dia": "Mar", "d": 1, "hora": 16, "acciones": 64}, {"dia": "Mar", "d": 1, "hora": 17, "acciones": 103}, {"dia": "Mar", "d": 1, "hora": 18, "acciones": 66}, {"dia": "Mar", "d": 1, "hora": 19, "acciones": 44}, {"dia": "Mar", "d": 1, "hora": 20, "acciones": 103}, {"dia": "Mar", "d": 1, "hora": 21, "acciones": 58}, {"dia": "Mar", "d": 1, "hora": 22, "acciones": 50}, {"dia": "Mar", "d": 1, "hora": 23, "acciones": 39}, {"dia": "Mié", "d": 2, "hora": 0, "acciones": 16}, {"dia": "Mié", "d": 2, "hora": 1, "acciones": 41}, {"dia": "Mié", "d": 2, "hora": 2, "acciones": 15}, {"dia": "Mié", "d": 2, "hora": 3, "acciones": 0}, {"dia": "Mié", "d": 2, "hora": 4, "acciones": 0}, {"dia": "Mié", "d": 2, "hora": 5, "acciones": 12}, {"dia": "Mié", "d": 2, "hora": 6, "acciones": 0}, {"dia": "Mié", "d": 2, "hora": 7, "acciones": 30}, {"dia": "Mié", "d": 2, "hora": 8, "acciones": 34}, {"dia": "Mié", "d": 2, "hora": 9, "acciones": 32}, {"dia": "Mié", "d": 2, "hora": 10, "acciones": 32}, {"dia": "Mié", "d": 2, "hora": 11, "acciones": 21}, {"dia": "Mié", "d": 2, "hora": 12, "acciones": 9}, {"dia": "Mié", "d": 2, "hora": 13, "acciones": 19}, {"dia": "Mié", "d": 2, "hora": 14, "acciones": 30}, {"dia": "Mié", "d": 2, "hora": 15, "acciones": 52}, {"dia": "Mié", "d": 2, "hora": 16, "acciones": 16}, {"dia": "Mié", "d": 2, "hora": 17, "acciones": 26}, {"dia": "Mié", "d": 2, "hora": 18, "acciones": 48}, {"dia": "Mié", "d": 2, "hora": 19, "acciones": 72}, {"dia": "Mié", "d": 2, "hora": 20, "acciones": 13}, {"dia": "Mié", "d": 2, "hora": 21, "acciones": 31}, {"dia": "Mié", "d": 2, "hora": 22, "acciones": 22}, {"dia": "Mié", "d": 2, "hora": 23, "acciones": 31}, {"dia": "Jue", "d": 3, "hora": 0, "acciones": 12}, {"dia": "Jue", "d": 3, "hora": 1, "acciones": 23}, {"dia": "Jue", "d": 3, "hora": 2, "acciones": 11}, {"dia": "Jue", "d": 3, "hora": 3, "acciones": 0}, {"dia": "Jue", "d": 3, "hora": 4, "acciones": 0}, {"dia": "Jue", "d": 3, "hora": 5, "acciones": 0}, {"dia": "Jue", "d": 3, "hora": 6, "acciones": 6}, {"dia": "Jue", "d": 3, "hora": 7, "acciones": 10}, {"dia": "Jue", "d": 3, "hora": 8, "acciones": 7}, {"dia": "Jue", "d": 3, "hora": 9, "acciones": 40}, {"dia": "Jue", "d": 3, "hora": 10, "acciones": 40}, {"dia": "Jue", "d": 3, "hora": 11, "acciones": 42}, {"dia": "Jue", "d": 3, "hora": 12, "acciones": 12}, {"dia": "Jue", "d": 3, "hora": 13, "acciones": 38}, {"dia": "Jue", "d": 3, "hora": 14, "acciones": 0}, {"dia": "Jue", "d": 3, "hora": 15, "acciones": 64}, {"dia": "Jue", "d": 3, "hora": 16, "acciones": 81}, {"dia": "Jue", "d": 3, "hora": 17, "acciones": 94}, {"dia": "Jue", "d": 3, "hora": 18, "acciones": 151}, {"dia": "Jue", "d": 3, "hora": 19, "acciones": 51}, {"dia": "Jue", "d": 3, "hora": 20, "acciones": 53}, {"dia": "Jue", "d": 3, "hora": 21, "acciones": 63}, {"dia": "Jue", "d": 3, "hora": 22, "acciones": 21}, {"dia": "Jue", "d": 3, "hora": 23, "acciones": 14}, {"dia": "Vie", "d": 4, "hora": 0, "acciones": 11}, {"dia": "Vie", "d": 4, "hora": 1, "acciones": 11}, {"dia": "Vie", "d": 4, "hora": 2, "acciones": 19}, {"dia": "Vie", "d": 4, "hora": 3, "acciones": 24}, {"dia": "Vie", "d": 4, "hora": 4, "acciones": 0}, {"dia": "Vie", "d": 4, "hora": 5, "acciones": 0}, {"dia": "Vie", "d": 4, "hora": 6, "acciones": 0}, {"dia": "Vie", "d": 4, "hora": 7, "acciones": 15}, {"dia": "Vie", "d": 4, "hora": 8, "acciones": 8}, {"dia": "Vie", "d": 4, "hora": 9, "acciones": 10}, {"dia": "Vie", "d": 4, "hora": 10, "acciones": 75}, {"dia": "Vie", "d": 4, "hora": 11, "acciones": 40}, {"dia": "Vie", "d": 4, "hora": 12, "acciones": 50}, {"dia": "Vie", "d": 4, "hora": 13, "acciones": 40}, {"dia": "Vie", "d": 4, "hora": 14, "acciones": 53}, {"dia": "Vie", "d": 4, "hora": 15, "acciones": 33}, {"dia": "Vie", "d": 4, "hora": 16, "acciones": 89}, {"dia": "Vie", "d": 4, "hora": 17, "acciones": 263}, {"dia": "Vie", "d": 4, "hora": 18, "acciones": 500}, {"dia": "Vie", "d": 4, "hora": 19, "acciones": 374}, {"dia": "Vie", "d": 4, "hora": 20, "acciones": 391}, {"dia": "Vie", "d": 4, "hora": 21, "acciones": 49}, {"dia": "Vie", "d": 4, "hora": 22, "acciones": 43}, {"dia": "Vie", "d": 4, "hora": 23, "acciones": 13}, {"dia": "Sáb", "d": 5, "hora": 0, "acciones": 8}, {"dia": "Sáb", "d": 5, "hora": 1, "acciones": 3}, {"dia": "Sáb", "d": 5, "hora": 2, "acciones": 4}, {"dia": "Sáb", "d": 5, "hora": 3, "acciones": 0}, {"dia": "Sáb", "d": 5, "hora": 4, "acciones": 0}, {"dia": "Sáb", "d": 5, "hora": 5, "acciones": 0}, {"dia": "Sáb", "d": 5, "hora": 6, "acciones": 0}, {"dia": "Sáb", "d": 5, "hora": 7, "acciones": 7}, {"dia": "Sáb", "d": 5, "hora": 8, "acciones": 44}, {"dia": "Sáb", "d": 5, "hora": 9, "acciones": 9}, {"dia": "Sáb", "d": 5, "hora": 10, "acciones": 13}, {"dia": "Sáb", "d": 5, "hora": 11, "acciones": 23}, {"dia": "Sáb", "d": 5, "hora": 12, "acciones": 9}, {"dia": "Sáb", "d": 5, "hora": 13, "acciones": 6}, {"dia": "Sáb", "d": 5, "hora": 14, "acciones": 12}, {"dia": "Sáb", "d": 5, "hora": 15, "acciones": 16}, {"dia": "Sáb", "d": 5, "hora": 16, "acciones": 12}, {"dia": "Sáb", "d": 5, "hora": 17, "acciones": 6}, {"dia": "Sáb", "d": 5, "hora": 18, "acciones": 10}, {"dia": "Sáb", "d": 5, "hora": 19, "acciones": 11}, {"dia": "Sáb", "d": 5, "hora": 20, "acciones": 6}, {"dia": "Sáb", "d": 5, "hora": 21, "acciones": 1}, {"dia": "Sáb", "d": 5, "hora": 22, "acciones": 0}, {"dia": "Sáb", "d": 5, "hora": 23, "acciones": 0}, {"dia": "Dom", "d": 6, "hora": 0, "acciones": 0}, {"dia": "Dom", "d": 6, "hora": 1, "acciones": 0}, {"dia": "Dom", "d": 6, "hora": 2, "acciones": 0}, {"dia": "Dom", "d": 6, "hora": 3, "acciones": 0}, {"dia": "Dom", "d": 6, "hora": 4, "acciones": 0}, {"dia": "Dom", "d": 6, "hora": 5, "acciones": 0}, {"dia": "Dom", "d": 6, "hora": 6, "acciones": 0}, {"dia": "Dom", "d": 6, "hora": 7, "acciones": 14}, {"dia": "Dom", "d": 6, "hora": 8, "acciones": 0}, {"dia": "Dom", "d": 6, "hora": 9, "acciones": 0}, {"dia": "Dom", "d": 6, "hora": 10, "acciones": 14}, {"dia": "Dom", "d": 6, "hora": 11, "acciones": 2}, {"dia": "Dom", "d": 6, "hora": 12, "acciones": 38}, {"dia": "Dom", "d": 6, "hora": 13, "acciones": 8}, {"dia": "Dom", "d": 6, "hora": 14, "acciones": 0}, {"dia": "Dom", "d": 6, "hora": 15, "acciones": 21}, {"dia": "Dom", "d": 6, "hora": 16, "acciones": 2}, {"dia": "Dom", "d": 6, "hora": 17, "acciones": 27}, {"dia": "Dom", "d": 6, "hora": 18, "acciones": 58}, {"dia": "Dom", "d": 6, "hora": 19, "acciones": 0}, {"dia": "Dom", "d": 6, "hora": 20, "acciones": 25}, {"dia": "Dom", "d": 6, "hora": 21, "acciones": 14}, {"dia": "Dom", "d": 6, "hora": 22, "acciones": 13}, {"dia": "Dom", "d": 6, "hora": 23, "acciones": 0}], "participantes": [{"dias_activos": 4, "acciones": 28, "asistencias": 0, "completadas": 0, "A1": 0.5, "A2": 0.5, "A3": 0, "A4": 0.0, "A5": 0.0, "A6": 0.0, "A7": 0.0, "A8": 0.0, "A9": 0.0}, {"dias_activos": 18, "acciones": 280, "asistencias": 6, "completadas": 8, "A1": 1.0, "A2": 1.0, "A3": 1, "A4": 1.0, "A5": 1.0, "A6": 1.0, "A7": 1.0, "A8": 1.0, "A9": 0.5}, {"dias_activos": 8, "acciones": 48, "asistencias": 2, "completadas": 1, "A1": 1.0, "A2": 0.5, "A3": 0, "A4": 0.0, "A5": 0.0, "A6": 0.0, "A7": 0.0, "A8": 0.0, "A9": 0.0}, {"dias_activos": 31, "acciones": 367, "asistencias": 6, "completadas": 9, "A1": 1.0, "A2": 1.0, "A3": 1, "A4": 1.0, "A5": 1.0, "A6": 1.0, "A7": 1.0, "A8": 1.0, "A9": 1.0}, {"dias_activos": 6, "acciones": 97, "asistencias": 1, "completadas": 3, "A1": 1.0, "A2": 1.0, "A3": 1, "A4": 0.5, "A5": 0.0, "A6": 0.0, "A7": 0.0, "A8": 0.0, "A9": 0.0}, {"dias_activos": 39, "acciones": 488, "asistencias": 7, "completadas": 9, "A1": 1.0, "A2": 1.0, "A3": 1, "A4": 1.0, "A5": 1.0, "A6": 1.0, "A7": 1.0, "A8": 1.0, "A9": 1.0}, {"dias_activos": 16, "acciones": 299, "asistencias": 5, "completadas": 8, "A1": 1.0, "A2": 1.0, "A3": 1, "A4": 1.0, "A5": 1.0, "A6": 1.0, "A7": 1.0, "A8": 1.0, "A9": 0.5}, {"dias_activos": 12, "acciones": 166, "asistencias": 6, "completadas": 4, "A1": 1.0, "A2": 1.0, "A3": 1, "A4": 1.0, "A5": 0.0, "A6": 0.0, "A7": 0.0, "A8": 0.0, "A9": 0.0}, {"dias_activos": 39, "acciones": 439, "asistencias": 6, "completadas": 9, "A1": 1.0, "A2": 1.0, "A3": 1, "A4": 1.0, "A5": 1.0, "A6": 1.0, "A7": 1.0, "A8": 1.0, "A9": 1.0}, {"dias_activos": 28, "acciones": 444, "asistencias": 5, "completadas": 7, "A1": 1.0, "A2": 1.0, "A3": 1, "A4": 1.0, "A5": 1.0, "A6": 1.0, "A7": 1.0, "A8": 0.5, "A9": 0.5}, {"dias_activos": 4, "acciones": 46, "asistencias": 0, "completadas": 1, "A1": 0.5, "A2": 1.0, "A3": 0, "A4": 0.0, "A5": 0.0, "A6": 0.0, "A7": 0.0, "A8": 0.0, "A9": 0.0}, {"dias_activos": 9, "acciones": 125, "asistencias": 4, "completadas": 4, "A1": 1.0, "A2": 1.0, "A3": 1, "A4": 1.0, "A5": 0.5, "A6": 0.5, "A7": 0.0, "A8": 0.0, "A9": 0.0}, {"dias_activos": 26, "acciones": 247, "asistencias": 7, "completadas": 8, "A1": 0.5, "A2": 1.0, "A3": 1, "A4": 1.0, "A5": 1.0, "A6": 1.0, "A7": 1.0, "A8": 1.0, "A9": 1.0}, {"dias_activos": 17, "acciones": 250, "asistencias": 6, "completadas": 7, "A1": 1.0, "A2": 1.0, "A3": 1, "A4": 1.0, "A5": 1.0, "A6": 1.0, "A7": 1.0, "A8": 0.5, "A9": 0.0}, {"dias_activos": 2, "acciones": 13, "asistencias": 0, "completadas": 0, "A1": 0.5, "A2": 0.5, "A3": 0, "A4": 0.0, "A5": 0.0, "A6": 0.0, "A7": 0.0, "A8": 0.0, "A9": 0.0}, {"dias_activos": 5, "acciones": 52, "asistencias": 0, "completadas": 3, "A1": 1.0, "A2": 1.0, "A3": 1, "A4": 0.0, "A5": 0.0, "A6": 0.0, "A7": 0.0, "A8": 0.0, "A9": 0.0}, {"dias_activos": 24, "acciones": 404, "asistencias": 8, "completadas": 9, "A1": 1.0, "A2": 1.0, "A3": 1, "A4": 1.0, "A5": 1.0, "A6": 1.0, "A7": 1.0, "A8": 1.0, "A9": 1.0}, {"dias_activos": 1, "acciones": 4, "asistencias": 0, "completadas": 0, "A1": 0.5, "A2": 0.5, "A3": 0, "A4": 0.0, "A5": 0.0, "A6": 0.0, "A7": 0.0, "A8": 0.0, "A9": 0.0}, {"dias_activos": 7, "acciones": 35, "asistencias": 4, "completadas": 1, "A1": 0.0, "A2": 0.0, "A3": 1, "A4": 0.0, "A5": 0.0, "A6": 0.0, "A7": 0.0, "A8": 0.0, "A9": 0.0}, {"dias_activos": 11, "acciones": 203, "asistencias": 6, "completadas": 5, "A1": 1.0, "A2": 1.0, "A3": 1, "A4": 1.0, "A5": 1.0, "A6": 0.5, "A7": 0.5, "A8": 0.0, "A9": 0.0}, {"dias_activos": 1, "acciones": 6, "asistencias": 0, "completadas": 0, "A1": 0.0, "A2": 0.5, "A3": 0, "A4": 0.0, "A5": 0.0, "A6": 0.0, "A7": 0.0, "A8": 0.0, "A9": 0.0}, {"dias_activos": 7, "acciones": 69, "asistencias": 1, "completadas": 3, "A1": 1.0, "A2": 1.0, "A3": 1, "A4": 0.5, "A5": 0.0, "A6": 0.0, "A7": 0.0, "A8": 0.0, "A9": 0.0}, {"dias_activos": 26, "acciones": 361, "asistencias": 5, "completadas": 9, "A1": 1.0, "A2": 1.0, "A3": 1, "A4": 1.0, "A5": 1.0, "A6": 1.0, "A7": 1.0, "A8": 1.0, "A9": 1.0}, {"dias_activos": 5, "acciones": 27, "asistencias": 2, "completadas": 1, "A1": 0.0, "A2": 1.0, "A3": 0, "A4": 0.0, "A5": 0.0, "A6": 0.0, "A7": 0.0, "A8": 0.0, "A9": 0.0}, {"dias_activos": 2, "acciones": 35, "asistencias": 2, "completadas": 3, "A1": 1.0, "A2": 1.0, "A3": 1, "A4": 0.0, "A5": 0.0, "A6": 0.0, "A7": 0.0, "A8": 0.0, "A9": 0.0}, {"dias_activos": 10, "acciones": 111, "asistencias": 0, "completadas": 3, "A1": 1.0, "A2": 1.0, "A3": 1, "A4": 0.0, "A5": 0.5, "A6": 0.0, "A7": 0.5, "A8": 0.0, "A9": 0.0}, {"dias_activos": 2, "acciones": 4, "asistencias": 0, "completadas": 0, "A1": 0.0, "A2": 0.5, "A3": 0, "A4": 0.0, "A5": 0.0, "A6": 0.0, "A7": 0.0, "A8": 0.0, "A9": 0.0}, {"dias_activos": 28, "acciones": 441, "asistencias": 7, "completadas": 9, "A1": 1.0, "A2": 1.0, "A3": 1, "A4": 1.0, "A5": 1.0, "A6": 1.0, "A7": 1.0, "A8": 1.0, "A9": 1.0}, {"dias_activos": 12, "acciones": 137, "asistencias": 3, "completadas": 3, "A1": 1.0, "A2": 1.0, "A3": 1, "A4": 0.5, "A5": 0.5, "A6": 0.0, "A7": 0.0, "A8": 0.0, "A9": 0.0}, {"dias_activos": 2, "acciones": 9, "asistencias": 0, "completadas": 0, "A1": 0.5, "A2": 0.5, "A3": 0, "A4": 0.0, "A5": 0.0, "A6": 0.0, "A7": 0.0, "A8": 0.0, "A9": 0.0}, {"dias_activos": 11, "acciones": 140, "asistencias": 6, "completadas": 4, "A1": 1.0, "A2": 1.0, "A3": 1, "A4": 1.0, "A5": 0.5, "A6": 0.0, "A7": 0.5, "A8": 0.0, "A9": 0.0}], "compromiso": [{"grupo": "0 a 1", "participantes": 10, "dias_activos_med": 3.0, "asistencias_med": 0.0}, {"grupo": "2 a 4", "participantes": 9, "dias_activos_med": 9.0, "asistencias_med": 2.0}, {"grupo": "5 a 7", "participantes": 3, "dias_activos_med": 17.0, "asistencias_med": 6.0}, {"grupo": "Completaron 8–9", "participantes": 9, "dias_activos_med": 26.0, "asistencias_med": 6.0}], "distribucion": [{"completadas": 0, "participantes": 6}, {"completadas": 1, "participantes": 4}, {"completadas": 2, "participantes": 0}, {"completadas": 3, "participantes": 6}, {"completadas": 4, "participantes": 3}, {"completadas": 5, "participantes": 1}, {"completadas": 6, "participantes": 0}, {"completadas": 7, "participantes": 2}, {"completadas": 8, "participantes": 3}, {"completadas": 9, "participantes": 6}], "abandono": [{"semana": "2026-09-14", "participantes": 0}, {"semana": "2026-09-21", "participantes": 2}, {"semana": "2026-09-28", "participantes": 4}, {"semana": "2026-10-05", "participantes": 4}, {"semana": "2026-10-12", "participantes": 1}, {"semana": "2026-10-19", "participantes": 2}, {"semana": "2026-10-26", "participantes": 3}, {"semana": "2026-11-02", "participantes": 3}, {"semana": "2026-11-09", "participantes": 3}, {"semana": "2026-11-16", "participantes": 1}, {"semana": "2026-11-23", "participantes": 1}], "recursos": [{"recurso": "¿En qué consiste la propuesta?", "tipo": "Página", "participantes": 22, "vistas": 50, "pct": 71.0}, {"recurso": "Programa, cronograma y estructura", "tipo": "Archivo", "participantes": 21, "vistas": 44, "pct": 67.7}, {"recurso": "Bibliografía del Módulo I", "tipo": "Carpeta", "participantes": 21, "vistas": 71, "pct": 67.7}, {"recurso": "18/09 - Presentación utilizada en la clase", "tipo": "Archivo", "participantes": 20, "vistas": 52, "pct": 64.5}, {"recurso": "02/10 - Presentación utilizada en la clase", "tipo": "Archivo", "participantes": 18, "vistas": 47, "pct": 58.1}, {"recurso": "30/10 - Kit de documentos para trabajo en Salas", "tipo": "Carpeta", "participantes": 13, "vistas": 27, "pct": 41.9}, {"recurso": "25/09 - Presentación utilizada en la clase", "tipo": "Archivo", "participantes": 13, "vistas": 26, "pct": 41.9}, {"recurso": "18/09 - Grabación del encuentro sincrónico", "tipo": "Página", "participantes": 13, "vistas": 22, "pct": 41.9}, {"recurso": "Guía de planificación de clase V1", "tipo": "Archivo", "participantes": 13, "vistas": 44, "pct": 41.9}, {"recurso": "09/10 - Presentación utilizada en la clase", "tipo": "Archivo", "participantes": 11, "vistas": 20, "pct": 35.5}, {"recurso": "16/10 - Presentación utilizada en la clase", "tipo": "Archivo", "participantes": 11, "vistas": 21, "pct": 35.5}, {"recurso": "Acceso a la encuesta anónima de retroalimentación del Módulo 1", "tipo": "URL", "participantes": 11, "vistas": 11, "pct": 35.5}, {"recurso": "23/10 - Presentación utilizada en la clase", "tipo": "Archivo", "participantes": 11, "vistas": 13, "pct": 35.5}, {"recurso": "30/10 - Presentación utilizada en la clase", "tipo": "Archivo", "participantes": 10, "vistas": 21, "pct": 32.3}, {"recurso": "Para llevar · Kit para planificar tus clases con IA", "tipo": "Carpeta", "participantes": 10, "vistas": 48, "pct": 32.3}, {"recurso": "25/09 - Grabación del encuentro sincrónico", "tipo": "Página", "participantes": 9, "vistas": 14, "pct": 29.0}, {"recurso": "Bibliografía Módulo 2", "tipo": "Carpeta", "participantes": 8, "vistas": 23, "pct": 25.8}, {"recurso": "02/10 - Grabación del encuentro sincrónico", "tipo": "Página", "participantes": 6, "vistas": 6, "pct": 19.4}, {"recurso": "23/10 - Grabación del encuentro sincrónico", "tipo": "Página", "participantes": 5, "vistas": 6, "pct": 16.1}, {"recurso": "09/10 - Grabación del encuentro sincrónico", "tipo": "Página", "participantes": 4, "vistas": 13, "pct": 12.9}, {"recurso": "6/11 - Grabación del encuentro sincrónico", "tipo": "Página", "participantes": 4, "vistas": 6, "pct": 12.9}, {"recurso": "16/10 - Grabación del encuentro sincrónico", "tipo": "Página", "participantes": 3, "vistas": 4, "pct": 9.7}, {"recurso": "30/10 - Grabación del encuentro sincrónico", "tipo": "Página", "participantes": 3, "vistas": 5, "pct": 9.7}]};
+window.dash = (function(){
+  const fns = {};
+  const run = (n) => document.querySelectorAll('[data-draw="' + n + '"]').forEach((el) => { try { fns[n](el); } catch (e) { console.error(n, e); } });
+  return {
+    colors: ['#2f6fb0', '#d08a2e', '#3f8f63', '#8a5cb8'],
+    data: (id) => ({status: 'ok', data: window.AA_DATA[id]}),
+    draw: (n, fn) => { if (fn) fns[n] = fn; else run(n); },
+    _runAll: () => Object.keys(fns).forEach(run)
+  };
+})();
+</script>
+<div class="aa-page"><div class="aa">
+  <header class="aa-head" id="encabezado">
+    <h1>IA LAB para docentes UPE · 2026</h1>
+    <p class="aa-sub">Inteligencia Artificial Aplicada a la Práctica Docente · Uso del campus, participación y asistencia · Registros del aula del <span data-draw="desde">—</span> al <span data-draw="hasta">—</span> · Datos anonimizados y agregados</p>
+    <p class="aa-lead" id="lectura">Registraron actividad en el aula <b data-draw="k_n">—</b> docentes. <b data-draw="k_a2">—</b> entregaron la primera tarea (Actividad 2) y <b data-draw="k_a9">—</b> llegaron a la Actividad 9. La asistencia bajó de <b data-draw="k_as1">—</b> en el primer encuentro a <b data-draw="k_as2">—</b> en el último, y quienes sostuvieron la asistencia son, en su gran mayoría, quienes completaron el recorrido de actividades.</p>
+  </header>
+
+  <section class="aa-kpis" id="indicadores">
+    <div class="aa-card aa-kpi"><div class="aa-k-label">Docentes con actividad en el aula</div><div class="aa-k-val" data-draw="t_n">—</div><div class="aa-k-foot"><span data-draw="t_acc">—</span> acciones registradas</div></div>
+    <div class="aa-card aa-kpi"><div class="aa-k-label">Entregaron la Actividad 2</div><div class="aa-k-val" data-draw="t_a2">—</div><div class="aa-k-foot">primera tarea con entrega en el campus</div></div>
+    <div class="aa-card aa-kpi"><div class="aa-k-label">Llegaron a la Actividad 9</div><div class="aa-k-val" data-draw="t_a9">—</div><div class="aa-k-foot"><span data-draw="t_pa9">—</span> % de quienes ingresaron</div></div>
+    <div class="aa-card aa-kpi"><div class="aa-k-label">Asistencia promedio por encuentro</div><div class="aa-k-val" data-draw="t_asis">—</div><div class="aa-k-foot">confirmaciones en el campus · <span data-draw="t_enc">—</span> encuentros</div></div>
+    <div class="aa-card aa-kpi"><div class="aa-k-label">Días con actividad (mediana)</div><div class="aa-k-val" data-draw="t_dias">—</div><div class="aa-k-foot">días distintos en que cada docente entró al aula</div></div>
+  </section>
+
+  <section class="aa-sec" id="uso-semanal">
+    <h2>1. ¿Cómo se usó el aula a lo largo de la cursada?</h2>
+    <p>La segunda semana concentra el pico de ingresos y de entregas (Actividades 1, 2 y 3). A partir de octubre la cantidad de docentes activos desciende de forma sostenida, y después del último encuentro (6/11) el aula queda en manos de un grupo de seis a nueve participantes.</p>
+    <div class="aa-grid2">
+      <div class="aa-card"><h3>Docentes activos por semana</h3><p class="aa-desc">Docentes con al menos una acción en el aula. Las semanas marcadas en azul tuvieron encuentro sincrónico.</p><div class="aa-chart" data-draw="ch_activos"></div></div>
+      <div class="aa-card"><h3>Entregas por semana</h3><p class="aa-desc">Primeras entregas en tareas y primeras publicaciones en los foros de actividad.</p><div class="aa-chart" data-draw="ch_entregas"></div></div>
+    </div>
+  </section>
+
+  <section class="aa-sec" id="encuentros">
+    <h2>2. Encuentros sincrónicos: asistencia y consulta posterior</h2>
+    <p>La asistencia se toma con la confirmación de cada docente en el campus; en el último encuentro, con el registro del equipo. Las grabaciones tienen una consulta baja y decreciente: después del segundo encuentro ninguna supera los seis docentes. Las presentaciones de clase se abren bastante más que las grabaciones.</p>
+    <div class="aa-card">
+      <div class="aa-legend"><span data-draw="lg_a1"></span><span data-draw="lg_a2"></span></div>
+      <div class="aa-hb" data-draw="ch_asis"></div>
+    </div>
+  </section>
+
+  <section class="aa-sec" id="recorrido">
+    <h2>3. Recorrido por las actividades</h2>
+    <p>Barra clara: docentes que abrieron la actividad. Barra azul: docentes que la completaron (entrega en tareas, publicación en foros). El descenso más marcado ocurre entre la Actividad 3 y la Actividad 4; desde la Actividad 5 el grupo que entrega se estabiliza entre 7 y 12 docentes. Entre quienes abren una tarea, la mayoría la entrega: la pérdida está en quienes ya no llegan a abrirla.</p>
+    <div class="aa-card">
+      <div class="aa-legend"><span data-draw="lg_r1"></span><span data-draw="lg_r2"></span></div>
+      <div class="aa-hb" data-draw="ch_embudo"></div>
+    </div>
+  </section>
+
+  <section class="aa-sec" id="sostenida">
+    <h2>4. Participación sostenida</h2>
+    <p>La cohorte se divide en dos grupos de tamaño parecido: un tercio completó una actividad o ninguna y otro tercio completó entre siete y nueve. La correlación entre días con actividad y actividades completadas es de <b data-draw="k_rho1">—</b>; entre asistencias confirmadas y actividades completadas, de <b data-draw="k_rho2">—</b> (Spearman).</p>
+    <div class="aa-grid2">
+      <div class="aa-card"><h3>Docentes según actividades completadas (de 9)</h3><p class="aa-desc">Cantidad de docentes en cada valor.</p><div class="aa-chart" data-draw="ch_dist"></div></div>
+      <div class="aa-card"><h3>Perfil de cada grupo</h3><p class="aa-desc">Medianas de días con actividad y de encuentros con asistencia confirmada.</p>
+        <div class="aa-tablewrap"><table class="aa-table"><thead><tr><th style="text-align:left">Actividades completadas</th><th>Docentes</th><th>Días activos</th><th>Asistencias (de 8)</th></tr></thead><tbody data-draw="tb_comp"></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="aa-sec" id="mapa">
+    <h2>5. Mapa de participación</h2>
+    <p>Cada fila es un docente (sin identificación), ordenados de mayor a menor participación. Permite ver que el recorrido se corta en bloque: casi nadie que deja de entregar retoma más adelante.</p>
+    <div class="aa-card">
+      <div class="aa-legend"><span data-draw="lg_m1"></span><span data-draw="lg_m2"></span><span data-draw="lg_m3"></span></div>
+      <div class="aa-matrix" data-draw="ch_mapa"></div>
+    </div>
+  </section>
+
+  <section class="aa-sec" id="desconexion">
+    <h2>6. ¿Cuándo dejan de ingresar quienes no llegan al final?</h2>
+    <p>Docentes que no entregaron la Actividad 9, según la semana de su último ingreso al aula. Diez de los veinticuatro dejaron de entrar antes del 12/10, es decir, durante las primeras cuatro semanas de cursada.</p>
+    <div class="aa-card"><div class="aa-chart" data-draw="ch_aband"></div></div>
+  </section>
+
+  <section class="aa-sec" id="horarios">
+    <h2>7. ¿Cuándo entran los docentes?</h2>
+    <p>Acciones por día de la semana y hora. El viernes concentra el 39 % de la actividad, con su pico en la franja del encuentro sincrónico. Fuera del viernes, el uso se reparte en la franja de 17 a 21 h, después de la jornada laboral.</p>
+    <div class="aa-card"><div class="aa-heat" data-draw="ch_heat"></div></div>
+  </section>
+
+  <section class="aa-sec" id="recursos">
+    <h2>8. Materiales más consultados</h2>
+    <p>Porcentaje de docentes que abrió cada recurso al menos una vez. Los materiales de presentación de la propuesta y del Módulo I son los más vistos; la bibliografía del Módulo 2 y el kit final llegan a un tercio o menos.</p>
+    <div class="aa-card"><div class="aa-hb" data-draw="ch_rec"></div></div>
+  </section>
+
+  <footer class="aa-foot" id="notas-metodologicas">
+    <details>
+      <summary>Notas sobre los datos y cómo se calcularon</summary>
+      <ul>
+        <li>Fuente: informe de registros (logs) del aula 2026-SA-IALAB, descargado el 1/12/2026 con los nombres reemplazados por códigos. El informe usa solo datos agregados; el mapa de participación no muestra códigos ni ningún dato identificatorio. Las direcciones IP del registro no se procesaron.</li>
+        <li>Base: los 31 docentes que tienen al menos una acción en el aula. El registro no incluye a quienes se inscribieron y nunca ingresaron, ni las acciones del equipo docente; por eso no hay porcentajes sobre inscriptos.</li>
+        <li>“Completó” una actividad: en las tareas, el registro muestra la subida de un archivo o texto o el envío de la entrega; en los foros (Actividades 1 y 4), la publicación de un mensaje. La Actividad 3 (ticket de salida) es una página: se cuenta como completada si el docente la abrió, porque la respuesta queda fuera del campus.</li>
+        <li>No hay calificaciones en esta exportación. Las devoluciones se aproximan con el evento “Retroalimentación vista” por parte del docente participante.</li>
+        <li>Asistencia: docentes que confirmaron su presencia en el módulo de Asistencia en la fecha del encuentro. Para el encuentro del 6/11 se usa el registro del equipo (8 asistentes), porque no todos confirmaron en el campus. No hay presentación cargada para el encuentro del 6/11.</li>
+        <li>Días activos: días distintos con al menos una acción del docente en el aula. Las correlaciones son de Spearman sobre los 31 docentes.</li>
+      </ul>
+    </details>
+  </footer>
+  <p class="aa-credit">IA LAB para docentes UPE · Universidad Provincial de Ezeiza · Datos del aula virtual al 1/12/2026.</p>
+</div></div>
+
+<script>
+(function(){
+  const loc = d3.formatLocale({decimal: ',', thousands: '.', grouping: [3], currency: ['$','']});
+  const fInt = loc.format(',d');
+  const f1 = loc.format('.1f');
+  const f2 = loc.format('.2f');
+  const fNum = (v) => v == null ? '—' : (Number.isInteger(v) ? fInt(v) : f2(v));
+  const pDate = d3.utcParse('%Y-%m-%d');
+  const fDay = d3.utcFormat('%-d/%-m');
+  const fLong = d3.utcFormat('%-d/%-m/%Y');
+  const C = () => dash.colors;
+
+  function ready(el, id){
+    const r = dash.data(id);
+    if (r.status === 'ok') { el.classList.remove('dash-skeleton'); return r.data; }
+    if (r.status !== 'loading') el.classList.remove('dash-skeleton');
+    if (r.status === 'error') { el.replaceChildren(Object.assign(document.createElement('span'), {className:'aa-err', textContent:'No se pudieron cargar estos datos.'})); return null; }
+    el.textContent = '—';
+    return null;
+  }
+  function tipFor(el){
+    let t = el.querySelector(':scope > .aa-tip');
+    if (!t) { t = document.createElement('div'); t.className = 'aa-tip'; t.hidden = true; el.appendChild(t); }
+    return {
+      show(ev, lines){
+        t.replaceChildren(...lines.map((s,i) => { const d = document.createElement('div'); d.textContent = s; if (i===0) d.style.fontWeight = '500'; return d; }));
+        t.hidden = false;
+        const b = el.getBoundingClientRect();
+        let x = ev.clientX - b.left + 12, y = ev.clientY - b.top + 12;
+        const w = t.offsetWidth, h = t.offsetHeight;
+        if (x + w > b.width) x = Math.max(0, ev.clientX - b.left - w - 12);
+        if (y + h > b.height + 40) y = Math.max(0, ev.clientY - b.top - h - 12);
+        t.style.left = x + 'px'; t.style.top = y + 'px';
+      },
+      hide(){ t.hidden = true; }
+    };
+  }
+  function field(name, id, key, fmt){
+    dash.draw(name, (el) => {
+      const rows = ready(el, id); if (!rows) return;
+      const v = rows[0] && rows[0][key];
+      el.textContent = v == null ? '—' : fmt(v);
+    });
+  }
+
+  // vertical bars (SVG)
+  function vbar(el, rows, o){
+    el.replaceChildren();
+    const W = Math.max(260, el.clientWidth), H = o.height || 220;
+    const m = {t: 18, r: 8, b: 26, l: 8};
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role','img').attr('aria-label', o.aria);
+    const x = d3.scaleBand().domain(rows.map(o.x)).range([m.l, W - m.r]).padding(0.18);
+    const ymax = o.yMax || d3.max(rows, o.y) * 1.15 || 1;
+    const y = d3.scaleLinear().domain([0, ymax]).range([H - m.b, m.t]);
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-axis)');
+    const every = Math.ceil(rows.length / Math.max(1, Math.floor((W - m.l - m.r) / 38)));
+    const tip = tipFor(el);
+    const g = svg.selectAll('g.b').data(rows).join('g');
+    g.append('rect').attr('x', d => x(o.x(d))).attr('width', x.bandwidth())
+      .attr('y', d => y(o.y(d))).attr('height', d => Math.max(0, y(0) - y(o.y(d))))
+      .attr('rx', 2).style('fill', d => o.color ? o.color(d) : C()[0]);
+    if (x.bandwidth() > 22) g.append('text').attr('class','aa-vlab').attr('x', d => x(o.x(d)) + x.bandwidth()/2).attr('y', d => y(o.y(d)) - 4).attr('text-anchor','middle').text(d => o.lab(d));
+    g.append('text').attr('x', d => x(o.x(d)) + x.bandwidth()/2).attr('y', H - m.b + 15).attr('text-anchor','middle').text((d,i) => i % every === 0 ? o.xlab(d) : '');
+    g.append('rect').attr('x', d => x(o.x(d)) - x.step()*x.paddingInner()/2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b).style('fill','transparent')
+      .on('mousemove', (ev, d) => tip.show(ev, o.tip(d))).on('mouseleave', () => tip.hide());
+  }
+
+  // horizontal bars (HTML)
+  function hbar(el, rows, o){
+    el.replaceChildren();
+    const tip = tipFor(el);
+    const max = o.max || d3.max(rows, d => o.v(d)) || 1;
+    rows.forEach((d) => {
+      const r = document.createElement('div'); r.className = 'aa-hb-row';
+      const lab = document.createElement('div'); lab.className = 'aa-hb-lab'; lab.textContent = o.label(d);
+      if (o.sub) { const s = document.createElement('small'); s.textContent = o.sub(d); lab.appendChild(s); }
+      const tr = document.createElement('div'); tr.className = 'aa-hb-track';
+      const f = document.createElement('div'); f.className = 'aa-hb-fill'; f.style.width = (100 * (o.v(d) || 0) / max) + '%'; f.style.background = o.color1 || C()[0]; tr.appendChild(f);
+      if (o.v2) { const f2e = document.createElement('div'); f2e.className = 'aa-hb-fill2'; f2e.style.width = (100 * (o.v2(d) || 0) / max) + '%'; f2e.style.background = o.color2 || C()[1]; tr.appendChild(f2e); }
+      const val = document.createElement('div'); val.className = 'aa-hb-val'; val.textContent = o.val(d);
+      r.append(lab, tr, val);
+      r.addEventListener('mousemove', (ev) => tip.show(ev, o.tip(d)));
+      r.addEventListener('mouseleave', () => tip.hide());
+      el.appendChild(r);
+    });
+  }
+  function swatch(name, color, text){
+    dash.draw(name, (el) => { el.style.setProperty('--sw', color()); el.textContent = text; });
+  }
+
+  const R = () => window.AA_DATA.resumen[0];
+  const N = () => R().participantes;
+  const simple = (name, fn) => dash.draw(name, (el) => { el.textContent = fn(R()); });
+  simple('desde', r => fLong(pDate(r.desde)));
+  simple('hasta', r => fLong(pDate(r.hasta)));
+  simple('k_n', r => fInt(r.participantes)); simple('t_n', r => fInt(r.participantes));
+  simple('t_acc', r => fInt(r.acciones));
+  simple('k_a2', r => fInt(r.a2)); simple('t_a2', r => fInt(r.a2));
+  simple('k_a9', r => fInt(r.a9)); simple('t_a9', r => fInt(r.a9)); simple('t_pa9', r => f1(r.pct_a9));
+  simple('k_as1', r => fInt(r.asis_primero)); simple('k_as2', r => fInt(r.asis_ultimo));
+  simple('t_asis', r => f1(r.asis_prom)); simple('t_enc', r => fInt(r.encuentros));
+  simple('t_dias', r => fInt(r.dias_activos_med));
+  simple('k_rho1', r => f2(r.rho_dias_comp)); simple('k_rho2', r => f2(r.rho_asis_comp));
+
+  dash.draw('ch_activos', (el) => {
+    const rows = ready(el, 'semanal'); if (!rows) return;
+    vbar(el, rows, {x: d => d.semana, y: d => d.activos, yMax: N(), color: d => d.encuentro ? C()[0] : 'var(--cds-chart-muted)',
+      xlab: d => fDay(pDate(d.semana)), lab: d => fInt(d.activos), aria: 'Docentes activos por semana',
+      tip: d => ['Semana del ' + fDay(pDate(d.semana)), fInt(d.activos) + ' docentes activos', fInt(d.acciones) + ' acciones', d.encuentro ? 'Con encuentro sincrónico' : 'Sin encuentro']});
+  });
+  dash.draw('ch_entregas', (el) => {
+    const rows = ready(el, 'semanal'); if (!rows) return;
+    vbar(el, rows, {x: d => d.semana, y: d => d.entregas, color: () => C()[1],
+      xlab: d => fDay(pDate(d.semana)), lab: d => fInt(d.entregas), aria: 'Entregas por semana',
+      tip: d => ['Semana del ' + fDay(pDate(d.semana)), fInt(d.entregas) + ' entregas o publicaciones nuevas']});
+  });
+
+  swatch('lg_a1', () => 'var(--cds-chart-muted)', 'Asistencia confirmada');
+  swatch('lg_a2', () => C()[0], 'Vieron la grabación');
+  dash.draw('ch_asis', (el) => {
+    const rows = ready(el, 'asistencia'); if (!rows) return;
+    hbar(el, rows, {max: N(), label: d => 'Encuentro ' + fDay(pDate(d.fecha)), sub: d => d.presentacion == null ? 'sin presentación cargada' : fInt(d.presentacion) + ' abrieron la presentación',
+      v: d => d.presentes, v2: d => d.grabacion, color1: 'var(--cds-chart-muted)', color2: C()[0],
+      val: d => fInt(d.presentes) + ' · ' + fInt(d.grabacion),
+      tip: d => ['Encuentro del ' + fLong(pDate(d.fecha)), fInt(d.presentes) + ' confirmaron asistencia (' + f1(d.pct) + ' %)', fInt(d.grabacion) + ' abrieron la grabación', d.presentacion == null ? 'Sin presentación cargada' : fInt(d.presentacion) + ' abrieron la presentación']});
+  });
+
+  swatch('lg_r1', () => 'var(--cds-chart-muted)', 'Abrieron la actividad');
+  swatch('lg_r2', () => C()[0], 'La completaron');
+  dash.draw('ch_embudo', (el) => {
+    const rows = ready(el, 'embudo'); if (!rows) return;
+    hbar(el, rows, {max: N(), label: d => d.act + ' · ' + d.nombre, sub: d => d.tipo + ' · ' + d.criterio,
+      v: d => d.abrieron, v2: d => d.completaron, color1: 'var(--cds-chart-muted)', color2: C()[0],
+      val: d => fInt(d.completaron) + ' de ' + fInt(d.abrieron),
+      tip: d => { const t = [d.act + ': ' + d.nombre, fInt(d.abrieron) + ' la abrieron', fInt(d.completaron) + ' la completaron (' + f1(d.pct_completaron) + ' % de los 31)'];
+        if (d.vieron_devolucion != null) t.push(fInt(d.vieron_devolucion) + ' vieron la devolución en el campus'); return t; }});
+  });
+
+  dash.draw('ch_dist', (el) => {
+    const rows = ready(el, 'distribucion'); if (!rows) return;
+    vbar(el, rows, {x: d => String(d.completadas), y: d => d.participantes,
+      color: d => d.completadas >= 7 ? C()[0] : (d.completadas <= 1 ? 'var(--color-warn)' : 'var(--cds-chart-muted)'),
+      xlab: d => String(d.completadas), lab: d => fInt(d.participantes), aria: 'Docentes según actividades completadas',
+      tip: d => [d.completadas + ' actividades completadas', fInt(d.participantes) + ' docentes']});
+  });
+  dash.draw('tb_comp', (el) => {
+    const rows = ready(el, 'compromiso'); if (!rows) return;
+    el.replaceChildren();
+    rows.forEach(d => { const tr = document.createElement('tr');
+      [d.grupo.replace('Completaron ', ''), fInt(d.participantes), d.dias_activos_med == null ? '—' : fNum(d.dias_activos_med), d.asistencias_med == null ? '—' : fNum(d.asistencias_med)]
+        .forEach((v, i) => { const td = document.createElement('td'); td.textContent = v; if (i === 0) td.style.textAlign = 'left'; tr.appendChild(td); });
+      el.appendChild(tr); });
+  });
+
+  swatch('lg_m1', () => C()[0], 'Completó');
+  swatch('lg_m2', () => 'var(--cds-chart-muted)', 'Abrió sin completar');
+  swatch('lg_m3', () => 'var(--cds-chart-grid)', 'No abrió');
+  dash.draw('ch_mapa', (el) => {
+    const rows = ready(el, 'participantes'); if (!rows) return;
+    el.replaceChildren();
+    const tip = tipFor(el);
+    const acts = ['A1','A2','A3','A4','A5','A6','A7','A8','A9'];
+    const head = ['', ...acts.map(a => 'Act. ' + a.slice(1)), 'Asist.', 'Días'];
+    head.forEach(h => { const c = document.createElement('div'); c.className = 'aa-mh'; c.textContent = h; el.appendChild(c); });
+    const sorted = rows.slice().sort((a, b) => b.completadas - a.completadas || b.asistencias - a.asistencias || b.dias_activos - a.dias_activos);
+    sorted.forEach((d, i) => {
+      const lab = document.createElement('div'); lab.className = 'aa-ml'; lab.textContent = String(i + 1); el.appendChild(lab);
+      acts.forEach(a => { const c = document.createElement('div'); c.className = 'aa-mc';
+        c.style.background = d[a] === 1 ? C()[0] : (d[a] === 0.5 ? 'var(--cds-chart-muted)' : 'var(--cds-chart-grid)');
+        c.addEventListener('mousemove', ev => tip.show(ev, ['Docente ' + (i + 1) + ' · Act. ' + a.slice(1), d[a] === 1 ? 'Completó' : (d[a] === 0.5 ? 'Abrió sin completar' : 'No abrió')]));
+        c.addEventListener('mouseleave', () => tip.hide()); el.appendChild(c); });
+      [d.asistencias, d.dias_activos].forEach(v => { const c = document.createElement('div'); c.className = 'aa-mn'; c.textContent = fInt(v); el.appendChild(c); });
+    });
+  });
+
+  dash.draw('ch_aband', (el) => {
+    const rows = ready(el, 'abandono'); if (!rows) return;
+    vbar(el, rows, {x: d => d.semana, y: d => d.participantes, color: () => 'var(--color-warn)',
+      xlab: d => fDay(pDate(d.semana)), lab: d => fInt(d.participantes), aria: 'Docentes sin Actividad 9 según semana del último ingreso',
+      tip: d => ['Semana del ' + fDay(pDate(d.semana)), fInt(d.participantes) + ' docentes ingresaron por última vez']});
+  });
+
+  dash.draw('ch_heat', (el) => {
+    const rows = ready(el, 'horarios'); if (!rows) return;
+    el.replaceChildren();
+    const tip = tipFor(el);
+    const dias = ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+    const by = new Map(rows.map(r => [r.d + '-' + r.hora, r.acciones]));
+    const max = d3.max(rows, r => r.acciones) || 1;
+    const narrow = el.clientWidth < 520;
+    el.appendChild(document.createElement('div'));
+    for (let h = 0; h < 24; h++) { const c = document.createElement('div'); c.className = 'aa-hh'; c.textContent = (h % (narrow ? 6 : 3) === 0) ? h + 'h' : ''; el.appendChild(c); }
+    dias.forEach((dn, di) => {
+      const l = document.createElement('div'); l.className = 'aa-hl'; l.textContent = dn; el.appendChild(l);
+      for (let h = 0; h < 24; h++) {
+        const v = by.get(di + '-' + h) || 0;
+        const c = document.createElement('div');
+        c.style.background = C()[0]; c.style.opacity = String(0.06 + 0.94 * Math.sqrt(v / max));
+        c.addEventListener('mousemove', (ev) => tip.show(ev, [dn + ' ' + h + ':00 a ' + h + ':59', fInt(v) + ' acciones']));
+        c.addEventListener('mouseleave', () => tip.hide());
+        el.appendChild(c);
+      }
+    });
+  });
+
+  dash.draw('ch_rec', (el) => {
+    const rows = ready(el, 'recursos'); if (!rows) return;
+    hbar(el, rows, {max: 100, label: d => d.recurso, sub: d => d.tipo,
+      v: d => d.pct, color1: C()[2] || C()[0], val: d => f1(d.pct) + ' %',
+      tip: d => [d.recurso, fInt(d.participantes) + ' docentes lo abrieron (' + f1(d.pct) + ' %)', fInt(d.vistas) + ' vistas en total']});
+  });
+})();
+
+</script>
+<script>
+dash._runAll();
+let aaT; window.addEventListener('resize', () => { clearTimeout(aaT); aaT = setTimeout(dash._runAll, 150); });
+</script>
+</body>
+</html>
